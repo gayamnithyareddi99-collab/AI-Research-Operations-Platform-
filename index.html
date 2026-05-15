@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Research Operations Platform | Unify Coordination. Accelerate Science. Deliver Impact.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+:root{
+  /* AI Research Operations Platform  Light Purple + Deep Purple + White */
+  --purple:#7C3AED;
+  --purple-light:#8B5CF6;
+  --purple-dim:#6D28D9;
+  --purple-dark:#4C1D95;
+  --purple-glow:rgba(124,58,237,0.08);
+  --purple-pale:#EDE9FE;
+
+  --violet:#A78BFA;
+  --violet-light:#C4B5FD;
+  --violet-dim:#7C3AED;
+
+  /* Light Purple Backgrounds for nav/footer */
+  --bg-nav:#2E1065;
+  --bg-footer:#2E1065;
+  --bg-footer-deep:#1A0844;
+
+  /* White & light backgrounds for content */
+  --bg-white:#FFFFFF;
+  --bg-light:#F5F3FF;
+  --bg-card:#FFFFFF;
+  --bg-section:#F5F3FF;
+
+  /* Borders & surfaces */
+  --light-border:rgba(124,58,237,0.18);
+  --card-border:rgba(124,58,237,0.14);
+  --text-dark:#1E1040;
+  --text-mid:#374151;
+  --text-muted:#6B7280;
+
+  /* Text roles */
+  --white:#FFFFFF;
+  --txt-on-dark:#EDE9FE;
+  --txt-dim-nav:#C4B5FD;
+  --txt-dim:#6B7280;
+
+  --nav-h:72px;
+  --max-w:1280px;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --display:'Sora',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --ease-out:cubic-bezier(0,0,0.2,1);
+}
+
+body{font-family:var(--font);color:var(--text-dark);background:var(--bg-white);overflow-x:hidden;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg-light);}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:2px;}
+
+img{display:block;max-width:100%;}
+
+/* ─── NAVBAR ─────────────────────────────────────────── */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;height:var(--nav-h);
+  background:var(--bg-nav);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(167,139,250,0.15);
+  z-index:1000;display:flex;align-items:center;
+  padding:0 clamp(16px,5vw,60px);
+  justify-content:space-between;
+  transition:border-color 0.3s;
+  box-shadow:0 1px 20px rgba(124,58,237,0.2);
+}
+.nav-logo{
+  font-family:var(--display);font-size:16px;font-weight:800;
+  color:var(--violet-light);letter-spacing:-0.3px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;text-decoration:none;flex-shrink:0;
+}
+.nav-logo-icon{
+  width:40px;height:40px;
+  background:linear-gradient(135deg,var(--purple) 0%,var(--purple-dark) 100%);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 4px 14px rgba(124,58,237,0.45);
+}
+.nav-logo-icon svg{width:22px;height:22px;fill:#fff;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-text span{font-size:10px;font-family:var(--mono);font-weight:500;color:var(--txt-dim-nav);letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links li button{
+  background:none;border:none;
+  color:var(--txt-dim-nav);
+  font-size:11px;font-weight:600;
+  padding:8px 14px;border-radius:7px;
+  transition:all 0.22s var(--ease);
+  cursor:pointer;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;
+  position:relative;white-space:nowrap;
+}
+.nav-links li button:hover{color:var(--violet-light);background:rgba(167,139,250,0.1);}
+.nav-links li button.active{color:var(--violet-light);background:rgba(167,139,250,0.12);}
+.nav-links li button.active::after{
+  content:'';position:absolute;bottom:5px;left:50%;
+  transform:translateX(-50%);width:14px;height:2px;
+  background:var(--violet-light);border-radius:2px;
+}
+
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-demo-nav{
+  background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+  color:var(--white);border:none;padding:9px 20px;border-radius:8px;
+  font-size:11px;font-weight:700;cursor:pointer;
+  transition:all 0.22s;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 2px 10px rgba(124,58,237,0.35);
+}
+.btn-demo-nav:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,58,237,0.55);}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;flex-shrink:0;}
+.hamburger span{width:22px;height:2px;background:var(--violet-light);border-radius:2px;transition:0.3s;display:block;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-nav{
+  display:none;position:fixed;top:var(--nav-h);left:0;width:100%;
+  background:var(--bg-nav);backdrop-filter:blur(20px);
+  padding:12px 20px 20px;flex-direction:column;gap:2px;
+  z-index:999;border-bottom:1px solid rgba(167,139,250,0.15);
+  animation:slideDown 0.25s var(--ease-out);
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.mobile-nav.open{display:flex;}
+.mobile-nav button{
+  background:none;border:none;color:var(--txt-dim-nav);
+  font-size:13px;font-weight:600;padding:13px 12px;
+  border-bottom:1px solid rgba(167,139,250,0.07);
+  cursor:pointer;font-family:var(--mono);text-align:left;
+  text-transform:uppercase;letter-spacing:1px;
+  transition:color 0.2s,background 0.2s;border-radius:6px;
+}
+.mobile-nav button:hover{color:var(--violet-light);background:rgba(167,139,250,0.08);}
+.mobile-nav .mob-cta{
+  margin-top:8px;background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+  color:var(--white);border:none;padding:13px;
+  border-radius:8px;font-weight:700;font-size:12px;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  font-family:var(--mono);
+}
+
+/* ─── PAGE SYSTEM ─────────────────────────────────────── */
+.page{display:none;min-height:100vh;padding-top:var(--nav-h);}
+.page.active{display:block;animation:pgIn 0.35s var(--ease);}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── SECTION COMMONS ─────────────────────────────────── */
+.label-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--purple);margin-bottom:14px;
+}
+.label-tag::before{content:'';width:20px;height:1px;background:var(--purple);}
+
+.label-tag-violet{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--violet);margin-bottom:14px;
+}
+.label-tag-violet::before{content:'';width:20px;height:1px;background:var(--violet);}
+
+.label-tag-white{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--violet-light);margin-bottom:14px;
+}
+.label-tag-white::before{content:'';width:20px;height:1px;background:var(--violet-light);}
+
+.section-h2{
+  font-family:var(--display);font-size:clamp(24px,2.8vw,40px);
+  font-weight:800;line-height:1.12;letter-spacing:-0.6px;
+  margin-bottom:10px;
+}
+.section-h2.purple{color:var(--purple);}
+.section-h2.dark{color:var(--text-dark);}
+.section-h2.white{color:var(--white);}
+
+.section-divider{width:56px;height:3px;margin:16px 0 28px;border-radius:2px;}
+.divider-purple{background:linear-gradient(90deg,var(--purple),transparent);}
+.divider-violet{background:linear-gradient(90deg,var(--violet),transparent);}
+.divider-center{margin:16px auto 28px;}
+
+.para-dark{color:var(--text-mid);line-height:1.85;font-size:17px;}
+.para-light{color:var(--text-muted);line-height:1.85;font-size:17px;}
+
+.container{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,60px);}
+
+/* ─── BUTTONS ─────────────────────────────────────────── */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+  color:var(--white);padding:13px 28px;border-radius:8px;
+  text-decoration:none;font-weight:700;font-size:12px;
+  letter-spacing:0.8px;text-transform:uppercase;
+  transition:all 0.25s;font-family:var(--mono);border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(124,58,237,0.3);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,0.5);}
+
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid rgba(124,58,237,0.45);color:var(--purple);
+  padding:12px 28px;border-radius:8px;text-decoration:none;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.25s;
+  font-family:var(--mono);background:none;cursor:pointer;
+}
+.btn-secondary:hover{background:rgba(124,58,237,0.06);border-color:var(--purple);}
+
+.btn-violet{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--violet);color:var(--white);
+  padding:12px 28px;border-radius:8px;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.25s;
+  font-family:var(--mono);border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(167,139,250,0.3);
+}
+.btn-violet:hover{transform:translateY(-2px);background:var(--violet-light);box-shadow:0 8px 28px rgba(167,139,250,0.45);}
+
+/* ─── STATUS BADGES ─────────────────────────────────── */
+.risk-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:20px;
+  font-size:10px;font-weight:700;font-family:var(--mono);letter-spacing:0.5px;
+}
+.risk-purple{background:rgba(124,58,237,0.1);color:var(--purple);border:1px solid rgba(124,58,237,0.3);}
+.risk-violet{background:rgba(167,139,250,0.1);color:#6D28D9;border:1px solid rgba(167,139,250,0.3);}
+.risk-blue{background:rgba(59,130,246,0.1);color:#3B82F6;border:1px solid rgba(59,130,246,0.25);}
+.risk-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* ─── HERO ─────────────────────────────────────────────── */
+.hero-mini-stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+.hero-mini-card{
+  background:rgba(124,58,237,0.07);
+  border:1px solid rgba(124,58,237,0.2);
+  border-radius:12px;padding:14px 18px;min-width:150px;
+}
+.hero-mini-card strong{
+  display:block;color:var(--purple);font-size:22px;font-weight:800;
+  margin-bottom:4px;font-family:var(--display);
+}
+.hero-mini-card span{color:var(--text-muted);font-size:12px;line-height:1.5;}
+
+.score-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px;}
+.dashboard-title{color:var(--text-dark);font-size:20px;font-weight:800;margin-top:8px;line-height:1.3;}
+.live-dot-wrap{display:flex;align-items:center;gap:7px;color:var(--purple);font-size:10px;font-family:var(--mono);letter-spacing:1.5px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--purple);animation:pulse-dot 1.6s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.35;transform:scale(0.55);}}
+
+@media(max-width:900px){.hero-mini-stats{gap:12px;}.hero-mini-card{flex:1 1 calc(50% - 12px);min-width:unset;}}
+@media(max-width:700px){
+  .hero-mini-stats{flex-direction:column;}
+  .hero-mini-card{width:100%;}
+  .dashboard-title{font-size:18px;}
+  .market-kpi{grid-template-columns:1fr;}
+  .footer-top-band{grid-template-columns:1fr;}
+  .footer-bottom-bar p{font-size:10px;}
+  .score-metric-grid{grid-template-columns:1fr 1fr;}
+}
+
+.hero{
+  position:relative;
+  padding:clamp(60px,8vw,96px) 0 clamp(48px,6vw,72px);
+  background:
+    radial-gradient(circle at top right,rgba(124,58,237,0.09),transparent 40%),
+    radial-gradient(circle at bottom left,rgba(139,92,246,0.06),transparent 45%),
+    linear-gradient(160deg,#F5F3FF 0%,#EDE9FE 50%,#F5F3FF 100%);
+  overflow:hidden;min-height:calc(100vh - var(--nav-h));
+  display:flex;align-items:center;
+}
+.hero-inner{
+  max-width:var(--max-w);margin:0 auto;
+  padding:0 clamp(16px,4vw,60px);
+  display:grid;grid-template-columns:1.15fr 0.85fr;
+  gap:clamp(30px,5vw,80px);align-items:center;
+  position:relative;z-index:1;width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(124,58,237,0.1);
+  border:1px solid rgba(124,58,237,0.28);
+  color:var(--purple);font-size:10px;font-weight:700;
+  letter-spacing:2.5px;padding:6px 14px 6px 10px;
+  border-radius:4px;text-transform:uppercase;
+  margin-bottom:20px;font-family:var(--mono);
+}
+.hero-badge-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--purple);
+  animation:pulse-dot 1.6s ease-in-out infinite;flex-shrink:0;
+}
+.hero h1{
+  font-family:var(--display);
+  font-size:clamp(32px,3.6vw,52px);
+  line-height:1.08;font-weight:800;
+  letter-spacing:-1.2px;color:var(--text-dark);
+  margin-bottom:10px;
+}
+.hero h1 .purple{color:var(--purple);}
+.hero h1 .violet{color:var(--violet);}
+.hero-rule{width:64px;height:3px;background:linear-gradient(90deg,var(--purple),transparent);border-radius:2px;margin:18px 0 22px;}
+.hero-body{color:var(--text-mid);font-size:17px;line-height:1.75;max-width:520px;margin-bottom:30px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+
+/* SCORE CARD / DASHBOARD */
+.score-card{
+  background:#FFFFFF;border-radius:20px;
+  border:1px solid rgba(124,58,237,0.13);
+  padding:24px;
+  box-shadow:0 8px 40px rgba(124,58,237,0.1),0 2px 8px rgba(0,0,0,0.04);
+}
+.score-metric-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;
+}
+.score-metric{
+  background:var(--bg-light);border-radius:12px;
+  padding:14px 16px;border:1px solid rgba(124,58,237,0.1);
+}
+.score-metric .metric-val{
+  font-family:var(--display);font-size:clamp(20px,2vw,28px);
+  font-weight:800;color:var(--purple);line-height:1;margin-bottom:4px;
+}
+.score-metric .metric-up{
+  font-size:10px;color:#059669;font-family:var(--mono);
+  font-weight:600;margin-bottom:3px;
+}
+.score-metric .metric-lbl{font-size:11px;color:var(--text-muted);}
+.score-divider{height:1px;background:rgba(124,58,237,0.08);margin:14px 0;}
+.score-row{
+  display:flex;align-items:center;gap:12px;
+  padding:9px 0;border-bottom:1px solid rgba(124,58,237,0.06);
+}
+.score-row:last-child{border-bottom:none;}
+.score-icon{
+  width:30px;height:30px;border-radius:8px;font-size:14px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.purple-bg{background:rgba(124,58,237,0.1);}
+.violet-bg{background:rgba(167,139,250,0.12);}
+.blue-bg{background:rgba(59,130,246,0.1);}
+.score-lbl{font-size:12px;color:var(--text-muted);flex:1;}
+.score-val{font-size:13px;font-weight:700;color:var(--text-dark);font-family:var(--mono);}
+
+/* STATS STRIP */
+.stats-strip{
+  background:var(--bg-nav);
+  padding:clamp(24px,4vw,40px) 0;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:24px;align-items:center;
+}
+@media(max-width:800px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr 1fr;gap:16px;}}
+.stat-item{text-align:center;}
+.stat-num{
+  font-family:var(--display);font-size:clamp(26px,3vw,42px);
+  font-weight:800;color:var(--violet-light);margin-bottom:6px;
+}
+.stat-lbl{font-size:13px;color:var(--txt-dim-nav);line-height:1.5;margin-bottom:4px;}
+.stat-src{font-size:10px;color:rgba(196,181,253,0.5);font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;}
+
+/* ─── SECTIONS ─────────────────────────────────────────── */
+.section-white{background:var(--bg-white);padding:clamp(48px,7vw,88px) 0;}
+.section-light{background:var(--bg-light);padding:clamp(48px,7vw,88px) 0;}
+.section-purple{background:var(--bg-light);padding:clamp(48px,7vw,88px) 0;}
+
+/* ─── PLATFORM CARDS ────────────────────────────────────── */
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+@media(max-width:900px){.platform-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.platform-grid{grid-template-columns:1fr;}}
+.platform-sub{max-width:700px;margin-bottom:12px;}
+
+.platform-card{
+  background:var(--bg-card);border:1px solid rgba(124,58,237,0.13);
+  border-radius:18px;overflow:hidden;
+  transition:all 0.3s var(--ease);
+  box-shadow:0 2px 12px rgba(124,58,237,0.06);
+}
+.platform-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(124,58,237,0.14);}
+.platform-img-wrap,.platform-card-img{
+  width:100%;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,#EDE9FE 0%,#DDD6FE 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.platform-img-wrap img,.platform-card-img img{width:100%;height:100%;object-fit:cover;}
+.platform-card .inner{padding:22px;}
+.element-badge{
+  display:inline-block;background:rgba(124,58,237,0.08);
+  color:var(--purple);font-size:10px;font-weight:700;
+  font-family:var(--mono);letter-spacing:2px;text-transform:uppercase;
+  padding:3px 10px;border-radius:4px;margin-bottom:10px;
+}
+.platform-card h3{
+  font-family:var(--display);font-size:17px;font-weight:700;
+  color:var(--text-dark);margin-bottom:10px;line-height:1.3;
+}
+.platform-card p{color:var(--text-muted);font-size:14px;line-height:1.75;}
+.more-text{
+  display:none;color:var(--text-muted);font-size:13.5px;line-height:1.75;
+  margin-top:12px;padding-top:12px;border-top:1px solid rgba(124,58,237,0.08);
+}
+.platform-card.open .more-text{display:block;}
+.expand-btn{
+  margin-top:14px;background:none;border:1px solid rgba(124,58,237,0.25);
+  color:var(--purple);font-size:11px;font-weight:600;
+  padding:7px 16px;border-radius:6px;cursor:pointer;
+  font-family:var(--mono);letter-spacing:0.5px;text-transform:uppercase;
+  transition:all 0.2s;
+}
+.expand-btn:hover{background:rgba(124,58,237,0.06);}
+
+/* ─── ABOUT ─────────────────────────────────────────────── */
+.about-hero{background:var(--bg-white);padding:clamp(80px,12vw,120px) 0 clamp(60px,9vw,100px);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr;}}
+.about-para{color:var(--text-muted);font-size:15px;line-height:1.85;margin-bottom:18px;}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;}
+.feature-tag{
+  background:rgba(124,58,237,0.07);
+  border:1px solid rgba(124,58,237,0.18);
+  color:var(--purple-dim);font-size:11px;font-weight:600;
+  padding:5px 12px;border-radius:20px;font-family:var(--mono);letter-spacing:0.5px;
+}
+.founder-card{
+  background:var(--bg-light);border:1px solid rgba(124,58,237,0.14);
+  border-radius:18px;padding:28px;margin-bottom:20px;
+}
+.founder-tag{
+  display:inline-block;background:rgba(124,58,237,0.1);color:var(--purple);
+  font-size:10px;font-weight:700;font-family:var(--mono);
+  letter-spacing:2px;text-transform:uppercase;padding:3px 10px;
+  border-radius:4px;margin-bottom:12px;
+}
+.founder-card h4{
+  font-family:var(--display);font-size:22px;font-weight:800;
+  color:var(--text-dark);margin-bottom:6px;
+}
+.founder-title{
+  font-size:12px;color:var(--purple);font-family:var(--mono);
+  margin-bottom:14px;font-weight:600;line-height:1.5;
+}
+.founder-card p{color:var(--text-muted);font-size:14px;line-height:1.8;margin-bottom:14px;}
+
+/* ─── MARKET ─────────────────────────────────────────────── */
+.market-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:32px 0 40px;}
+@media(max-width:700px){.market-kpi{grid-template-columns:1fr;}}
+.mkt-card{
+  background:var(--bg-light);border:1px solid rgba(124,58,237,0.14);
+  border-radius:16px;padding:24px;
+}
+.mkt-num{
+  font-family:var(--display);font-size:clamp(28px,3vw,40px);
+  font-weight:800;color:var(--purple);margin-bottom:8px;
+}
+.mkt-lbl{color:var(--text-muted);font-size:13px;line-height:1.65;margin-bottom:6px;}
+.mkt-source{font-size:10px;color:var(--purple);font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;}
+
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;}
+@media(max-width:700px){.charts-grid{grid-template-columns:1fr;}}
+.chart-card{
+  background:var(--bg-card);border:1px solid rgba(124,58,237,0.12);
+  border-radius:16px;padding:24px;
+}
+.chart-card-full{
+  background:var(--bg-card);border:1px solid rgba(124,58,237,0.12);
+  border-radius:16px;padding:24px;margin-bottom:28px;
+}
+.chart-title{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:4px;}
+.chart-sub{font-size:12px;color:var(--text-muted);margin-bottom:18px;}
+.chart-wrap{height:240px;}
+.chart-wrap-lg{height:320px;}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px;}
+@media(max-width:800px){.kpi-row{grid-template-columns:repeat(2,1fr);}}
+.kpi-card{
+  background:var(--bg-light);border:1px solid rgba(124,58,237,0.12);
+  border-radius:12px;padding:18px;text-align:center;
+}
+.kpi-num{font-family:var(--display);font-size:clamp(22px,2.5vw,30px);font-weight:800;color:var(--purple);margin-bottom:6px;}
+.kpi-lbl{font-size:12px;color:var(--text-muted);line-height:1.5;}
+
+/* ─── PROCESS / HOW IT WORKS ────────────────────────────── */
+.phase-img-wrap{
+  width:100%;aspect-ratio:16/10;border-radius:16px;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;
+}
+.phase-img-purple{border:1px solid rgba(124,58,237,0.15);background:linear-gradient(135deg,#EDE9FE,#DDD6FE);box-shadow:0 8px 32px rgba(124,58,237,0.1);}
+.phase-img-violet{border:1px solid rgba(167,139,250,0.2);background:linear-gradient(135deg,#F5F3FF,#EDE9FE);box-shadow:0 8px 32px rgba(167,139,250,0.08);}
+.phase-img-wrap img{width:100%;height:100%;object-fit:cover;}
+
+/* ─── PRICING ──────────────────────────────────────────────  */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:40px 0;}
+@media(max-width:800px){.pricing-grid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto;}}
+.price-card{
+  background:var(--bg-card);border:1px solid rgba(124,58,237,0.15);
+  border-radius:20px;padding:28px;position:relative;overflow:hidden;
+  transition:all 0.3s;
+}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(124,58,237,0.12);}
+.price-card.featured{
+  border-color:var(--purple);
+  box-shadow:0 8px 40px rgba(124,58,237,0.18);
+}
+.price-card.featured::before{
+  content:'MOST POPULAR';
+  position:absolute;top:16px;right:-28px;
+  background:var(--purple);color:#fff;
+  font-size:9px;font-weight:700;font-family:var(--mono);
+  letter-spacing:1.5px;padding:4px 40px;
+  transform:rotate(45deg);
+}
+.price-tier{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:10px;}
+.price-name{font-family:var(--display);font-size:22px;font-weight:800;color:var(--text-dark);margin-bottom:14px;}
+.price-amount{display:flex;align-items:baseline;gap:4px;margin-bottom:6px;}
+.price-currency{font-size:20px;font-weight:700;color:var(--text-dark);}
+.price-num{font-family:var(--display);font-size:48px;font-weight:800;color:var(--purple);line-height:1;}
+.price-period{font-size:13px;color:var(--text-muted);}
+.price-sub{font-size:12px;color:var(--text-muted);margin-bottom:20px;}
+.price-divider{height:1px;background:rgba(124,58,237,0.1);margin:18px 0;}
+.price-features{list-style:none;margin-bottom:24px;}
+.price-features li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:7px 0;color:var(--text-muted);font-size:13.5px;line-height:1.5;
+  border-bottom:1px solid rgba(124,58,237,0.05);
+}
+.price-features li:last-child{border-bottom:none;}
+.price-features li::before{
+  content:'✓';color:var(--purple);font-weight:700;
+  font-size:12px;margin-top:2px;flex-shrink:0;
+}
+.price-cta{
+  display:block;width:100%;background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+  color:#fff;border:none;padding:13px;border-radius:10px;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;text-transform:uppercase;
+  cursor:pointer;font-family:var(--mono);transition:all 0.25s;
+  box-shadow:0 4px 14px rgba(124,58,237,0.25);
+}
+.price-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,0.4);}
+.price-cta-outline{
+  display:block;width:100%;background:none;
+  border:1.5px solid rgba(124,58,237,0.35);
+  color:var(--purple);padding:13px;border-radius:10px;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;text-transform:uppercase;
+  cursor:pointer;font-family:var(--mono);transition:all 0.25s;
+}
+.price-cta-outline:hover{background:rgba(124,58,237,0.06);}
+
+/* ─── FAQ ──────────────────────────────────────────────────  */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;}
+@media(max-width:800px){.faq-grid{grid-template-columns:1fr;gap:0;}}
+.faq-item{border-bottom:1px solid rgba(124,58,237,0.1);padding:18px 0;}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:16px;cursor:pointer;
+}
+.faq-q h4{
+  font-family:var(--display);font-size:16px;font-weight:700;
+  color:var(--text-dark);line-height:1.4;
+}
+.faq-icon{
+  width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(124,58,237,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:var(--purple);flex-shrink:0;
+  transition:transform 0.25s,background 0.25s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:rgba(124,58,237,0.08);}
+.faq-body{
+  display:none;color:var(--text-muted);font-size:14px;line-height:1.8;
+  padding-top:14px;
+}
+.faq-item.open .faq-body{display:block;}
+
+/* ─── CONTACT ───────────────────────────────────────────── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+.contact-left-para{color:var(--text-muted);font-size:16px;line-height:1.85;margin-bottom:28px;}
+.contact-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;}
+.violet-icon{
+  width:40px;height:40px;background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:15px;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(124,58,237,0.3);
+}
+.contact-item-text strong{display:block;color:var(--text-dark);font-size:13px;font-weight:700;margin-bottom:2px;}
+.contact-item-text span{color:var(--text-muted);font-size:14px;}
+.contact-form-card{
+  background:var(--bg-light);border:1px solid rgba(124,58,237,0.14);
+  border-radius:20px;padding:32px;
+}
+.contact-form-card h3{
+  font-family:var(--display);font-size:22px;font-weight:800;
+  color:var(--text-dark);margin-bottom:22px;
+}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:12px;font-weight:700;color:var(--text-dark);margin-bottom:6px;font-family:var(--mono);letter-spacing:0.5px;text-transform:uppercase;}
+.form-ctrl{
+  width:100%;background:#fff;border:1.5px solid rgba(124,58,237,0.2);
+  border-radius:8px;padding:11px 14px;font-size:14px;color:var(--text-dark);
+  font-family:var(--font);transition:border-color 0.2s;outline:none;
+}
+.form-ctrl:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,0.08);}
+.form-ctrl.ta{min-height:100px;resize:vertical;}
+.form-submit{
+  width:100%;background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+  color:#fff;border:none;padding:14px;border-radius:10px;
+  font-weight:700;font-size:13px;letter-spacing:0.8px;text-transform:uppercase;
+  cursor:pointer;font-family:var(--mono);transition:all 0.25s;
+  box-shadow:0 4px 16px rgba(124,58,237,0.3);
+}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,0.45);}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer{background:var(--bg-footer);}
+.footer-inner{max-width:var(--max-w);margin:0 auto;padding:clamp(48px,7vw,80px) clamp(16px,4vw,60px) 0;}
+.footer-top-band{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:clamp(20px,4vw,60px);padding-bottom:48px;
+  border-bottom:1px solid rgba(167,139,250,0.12);
+}
+@media(max-width:900px){.footer-top-band{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.footer-top-band{grid-template-columns:1fr;}}
+.footer-brand-logo{
+  font-family:var(--display);font-size:20px;font-weight:800;
+  color:var(--violet-light);margin-bottom:6px;
+}
+.footer-tagline{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--txt-dim-nav);margin-bottom:10px;}
+.footer-brand-desc{font-size:13px;color:rgba(196,181,253,0.6);line-height:1.7;}
+.footer-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+.footer-badge{
+  background:rgba(167,139,250,0.08);border:1px solid rgba(167,139,250,0.15);
+  color:var(--txt-dim-nav);font-size:10px;font-family:var(--mono);
+  letter-spacing:1px;padding:4px 10px;border-radius:4px;text-transform:uppercase;
+}
+.footer-col-title{
+  font-size:11px;font-weight:700;font-family:var(--mono);
+  letter-spacing:2px;text-transform:uppercase;color:var(--violet-light);
+  margin-bottom:16px;
+}
+.footer-col{display:flex;flex-direction:column;gap:10px;}
+.footer-col a{color:rgba(196,181,253,0.55);font-size:13px;cursor:pointer;transition:color 0.2s;text-decoration:none;}
+.footer-col a:hover{color:var(--violet-light);}
+.footer-bottom-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;flex-wrap:wrap;
+  padding:20px 0;margin-top:0;
+  border-top:1px solid rgba(167,139,250,0.08);
+}
+.footer-bottom-bar p{font-size:11px;color:rgba(196,181,253,0.35);font-family:var(--mono);}
+.footer-bottom-bar p span{color:var(--violet-light);}
+.footer-bottom-links{display:flex;gap:16px;}
+.footer-bottom-links a{font-size:11px;color:rgba(196,181,253,0.35);cursor:pointer;font-family:var(--mono);transition:color 0.2s;}
+.footer-bottom-links a:hover{color:var(--violet-light);}
+
+/* ─── FOOTER MOBILE ONLY (≤767px)  desktop untouched ─────── */
+@media(max-width:767px){
+  /* Inner padding */
+  .footer-inner{padding:36px 18px 0;}
+
+  /* Stack all 4 columns into 1 */
+  .footer-top-band{
+    grid-template-columns:1fr !important;
+    gap:0;
+    padding-bottom:0;
+    border-bottom:none;
+  }
+
+  /* Each column gets a border + accordion-feel spacing */
+  .footer-top-band > div{
+    padding:22px 0;
+    border-bottom:1px solid rgba(167,139,250,0.1);
+  }
+  .footer-top-band > div:last-child{border-bottom:none;}
+
+  /* Brand block */
+  .footer-brand-logo{font-size:16px;}
+  .footer-tagline{font-size:9px;letter-spacing:2px;}
+  .footer-brand-desc{font-size:12px;line-height:1.65;}
+  .footer-badges{gap:6px;margin-top:14px;}
+  .footer-badge{font-size:9px;padding:3px 8px;}
+
+  /* Column headings */
+  .footer-col-title{font-size:10px;letter-spacing:1.5px;margin-bottom:14px;}
+
+  /* Links  bigger tap targets */
+  .footer-col{gap:0;}
+  .footer-col a{
+    font-size:14px;
+    display:block;
+    padding:9px 0;
+    border-bottom:1px solid rgba(167,139,250,0.06);
+  }
+  .footer-col a:last-child{border-bottom:none;}
+
+  /* Bottom bar */
+  .footer-bottom-bar{
+    flex-direction:column !important;
+    align-items:center !important;
+    text-align:center;
+    gap:10px;
+    padding:18px 0;
+    border-top:1px solid rgba(167,139,250,0.1);
+  }
+  .footer-bottom-bar p{font-size:10px;line-height:1.75;}
+  .footer-bottom-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px 16px;
+  }
+  .footer-bottom-links a{font-size:10px;}
+}
+
+/* ─── DESKTOP ENHANCEMENTS (≥960px) ─────────────────────── */
+@media(min-width:960px){
+  .hero-inner{gap:clamp(40px,4vw,64px);}
+  .para-dark,.para-light{font-size:16px;}
+  .hero-body{font-size:16px;}
+  .platform-grid{grid-template-columns:repeat(3,1fr);}
+  .stats-grid{grid-template-columns:repeat(4,1fr);}
+  .charts-grid{grid-template-columns:1fr 1fr;}
+  .pricing-grid{grid-template-columns:repeat(3,1fr);}
+  .faq-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr 1fr;}
+  .about-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* ─── RESPONSIVE HERO ─────────────────────────────────────── */
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-inner > div:last-child{display:none;}
+}
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .btn-demo-nav{display:none;}
+  .hamburger{display:flex;}
+}
+@media(max-width:700px){
+  .nav-links{display:none;}
+  .btn-demo-nav{display:none;}
+  .hamburger{display:flex;}
+}
+
+/* ─── 900px GLOBAL GRID FIXES ──────────────────────────────── */
+@media(max-width:900px){
+  /* Hero: show dashboard card stacked below on mid-screens */
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-inner > div:last-child{display:block;}
+  .score-card{margin-top:32px;}
+
+  /* Platform cards: 1-col at 900 */
+  .platform-grid{grid-template-columns:1fr;}
+
+  /* About grid */
+  .about-grid{grid-template-columns:1fr;}
+
+  /* Process phase grids: stack - override inline styles */
+  #page-process [style*="grid-template-columns"]{
+    grid-template-columns:1fr !important;
+  }
+  #page-process [style*="grid-template-columns"] > div:first-child:has(.phase-img-wrap){
+    order:1;
+  }
+  #page-process [style*="grid-template-columns"] > div:last-child:has(.phase-img-wrap){
+    order:-1;
+  }
+
+  /* Market KPIs */
+  .market-kpi{grid-template-columns:1fr 1fr;}
+
+  /* Charts */
+  .charts-grid{grid-template-columns:1fr;}
+
+  /* Pricing grid */
+  .pricing-grid{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto;}
+
+  /* FAQ grid */
+  .faq-grid{grid-template-columns:1fr;gap:0;}
+
+  /* Contact grid */
+  .contact-grid{grid-template-columns:1fr;}
+
+  /* Footer top band */
+  .footer-top-band{grid-template-columns:1fr 1fr;}
+
+  /* KPI row */
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+
+  /* Stats grid */
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+
+  /* Footer bottom bar stack */
+  .footer-bottom-bar{flex-direction:column;text-align:center;}
+  .footer-bottom-links{justify-content:center;}
+
+  /* Section padding tightened */
+  .section-white,.section-light,.section-purple{padding:clamp(48px,7vw,80px) 0;}
+  .about-hero{padding:clamp(60px,9vw,100px) 0 clamp(48px,7vw,80px);}
+
+  /* Hero body text readable */
+  .hero-body{font-size:16px;}
+
+  /* Form card full width */
+  .contact-form-card{padding:24px;}
+
+  /* Navbar logo text hide subtitle on narrow */
+  .nav-logo-text span{display:none;}
+
+  /* Process phase image placement - images always on top when stacked */
+  #page-process .phase-img-wrap{margin-bottom:24px;}
+
+  /* ─── BUTTONS: 900px MOBILE-FRIENDLY ───────────────────── */
+
+  /* Hero CTA buttons  full width stacked, large tap targets */
+  .hero-btns{flex-direction:column;gap:10px;width:100%;}
+  .hero-btns .btn-primary,
+  .hero-btns .btn-secondary{
+    width:100%;justify-content:center;
+    padding:16px 24px;font-size:13px;
+    min-height:52px;border-radius:10px;
+  }
+
+  /* Expand / Learn More buttons on platform cards */
+  .expand-btn{
+    width:100%;padding:12px 16px;
+    font-size:12px;min-height:48px;
+    text-align:center;border-radius:8px;
+    margin-top:16px;
+  }
+
+  /* Pricing CTA buttons  already block-level, just increase height */
+  .price-cta,
+  .price-cta-outline{
+    padding:15px;font-size:13px;
+    min-height:52px;border-radius:10px;
+  }
+
+  /* Contact form submit */
+  .form-submit{
+    padding:16px;font-size:13px;
+    min-height:52px;border-radius:10px;
+  }
+
+  /* Founder card standalone btn-primary */
+  .founder-card .btn-primary{
+    width:100%;justify-content:center;
+    padding:15px 22px;min-height:50px;
+  }
+
+  /* General btn-primary used in process/FAQ/about standalone blocks */
+  .btn-primary{
+    padding:15px 24px;font-size:12px;
+    min-height:50px;
+  }
+
+  /* Mobile nav CTA button */
+  .mob-cta{
+    padding:15px;font-size:13px;
+    min-height:52px;border-radius:10px;
+    margin-top:10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar">
+  <a class="nav-logo" onclick="showPage('home')">
+    AI Research Operations Platform
+  </a>
+
+  <ul class="nav-links">
+    <li><button id="nav-home" onclick="showPage('home')" class="active">Home</button></li>
+    <li><button id="nav-about" onclick="showPage('about')">About</button></li>
+    <li><button id="nav-platform" onclick="showPage('platform')">Platform</button></li>
+    <li><button id="nav-market" onclick="showPage('market')">Market</button></li>
+    <li><button id="nav-process" onclick="showPage('process')">How It Works</button></li>
+    <li><button id="nav-pricing" onclick="showPage('pricing')">Pricing</button></li>
+    <li><button id="nav-faq" onclick="showPage('faq')">FAQ</button></li>
+    <li><button id="nav-contact" onclick="showPage('contact')">Contact</button></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="btn-demo-nav" onclick="showPage('contact')">Request Demo →</button>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="showPage('home');closeMobile()">Home</button>
+  <button onclick="showPage('about');closeMobile()">About</button>
+  <button onclick="showPage('platform');closeMobile()">Platform</button>
+  <button onclick="showPage('market');closeMobile()">Market</button>
+  <button onclick="showPage('process');closeMobile()">How It Works</button>
+  <button onclick="showPage('pricing');closeMobile()">Pricing</button>
+  <button onclick="showPage('faq');closeMobile()">FAQ</button>
+  <button onclick="showPage('contact');closeMobile()">Contact</button>
+  <button class="mob-cta" onclick="showPage('contact');closeMobile()">Request Demo →</button>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          AI-Powered · UK NHS &amp; Academic Focus · 2026
+        </div>
+        <h1>
+          Unify Coordination.<br>
+          <span class="purple">Accelerate Science.</span><br>
+          <span class="violet">Deliver Impact.</span>
+        </h1>
+        <div class="hero-rule"></div>
+        <p class="hero-body">The AI Research Operations Platform closes the Research Delivery Gap facing UK NHS Trusts, academic research centres, and mid-market CROs  transforming fragmented coordination into a live, machine-executable operational graph that protects institutional memory and accelerates study activation.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('contact')">Request a Demo →</button>
+          <button class="btn-secondary" onclick="showPage('platform')">Explore Platform</button>
+        </div>
+
+        
+      </div>
+
+      <!-- LIVE DASHBOARD CARD -->
+      <div>
+        <div class="score-card">
+          <div class="score-card-top">
+            <div>
+              <div class="label-tag" style="margin-bottom:4px;">Research Ops Dashboard</div>
+              <div class="dashboard-title">Live Platform Intelligence</div>
+            </div>
+            <div class="live-dot-wrap">
+              <div class="live-dot"></div>
+              LIVE
+            </div>
+          </div>
+
+          <div class="score-metric-grid">
+            <div class="score-metric">
+              <div class="metric-val">128</div>
+              <div class="metric-up">↑ +18% vs last month</div>
+              <div class="metric-lbl">Active Studies</div>
+            </div>
+            <div class="score-metric">
+              <div class="metric-val">2,345</div>
+              <div class="metric-up">↑ +27% vs last month</div>
+              <div class="metric-lbl">Tasks Completed</div>
+            </div>
+            <div class="score-metric">
+              <div class="metric-val">16.8K</div>
+              <div class="metric-up">↑ +21% vs last month</div>
+              <div class="metric-lbl">Data Assets</div>
+            </div>
+            <div class="score-metric">
+              <div class="metric-val">87%</div>
+              <div class="metric-up">↑ +11% vs last month</div>
+              <div class="metric-lbl">Efficiency Score</div>
+            </div>
+          </div>
+
+          <div class="score-divider"></div>
+
+          <div class="score-row">
+            <div class="score-icon purple-bg">🧬</div>
+            <div class="score-lbl">Studies in Activation</div>
+            <div class="score-val">57 Active</div>
+          </div>
+          <div class="score-row">
+            <div class="score-icon violet-bg">⏱️</div>
+            <div class="score-lbl">Time Saved</div>
+            <div class="score-val">1,256 hrs</div>
+          </div>
+          <div class="score-row">
+            <div class="score-icon blue-bg">🏥</div>
+            <div class="score-lbl">NHS Trusts Onboarded</div>
+            <div class="score-val">8 Sites</div>
+          </div>
+          <div class="score-row">
+            <div class="score-icon purple-bg">🛡️</div>
+            <div class="score-lbl">HRA Compliance Rate</div>
+            <div class="score-val">100%</div>
+          </div>
+          <div class="score-row">
+            <div class="score-icon violet-bg">📊</div>
+            <div class="score-lbl">Team Productivity</div>
+            <div class="score-val">+23%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">£3.8B</div>
+          <div class="stat-lbl">UK Clinical R&D Technology Market 2024</div>
+          <div class="stat-src">UK Life Sciences 2024</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">84%</div>
+          <div class="stat-lbl">Research leaders cite manual tracking as unsustainable bottleneck</div>
+          <div class="stat-src">Platform Survey 2025</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">20.3%</div>
+          <div class="stat-lbl">CAGR for AI-driven clinical trial operations to 2034</div>
+          <div class="stat-src">Global Market Data</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">89%</div>
+          <div class="stat-lbl">Interest in predictive delivery intelligence among R&D leads</div>
+          <div class="stat-src">Demand Validation 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM PREVIEW (HOME) -->
+  <section class="section-white">
+    <div class="container">
+      <div class="label-tag">Our Platform</div>
+      <h2 class="section-h2 dark">Three Engines. One Intelligent <span style="color:var(--purple)">Research Operations Platform.</span></h2>
+      <div class="section-divider divider-purple"></div>
+      <p class="para-dark platform-sub">The AI Research Operations Platform combines real-time coordination intelligence, AI predictive modelling, and regulatory compliance into a unified platform that transforms study administration from a manual bottleneck into a precision driver of clinical breakthroughs.</p>
+      <div class="platform-grid">
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="ai1.jpg" alt="Security" class="score-img">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Engine 01</div>
+            <h3>Input-to-Activation Lifecycle Engine</h3>
+            <p>A first-of-its-kind framework bridging fragmented coordination signals (meetings, emails, approvals) and real-time study activation outcomes  creating a continuous feedback loop that improves timeline prediction with every study cycle.</p>
+            <div class="more-text">Uses the AI Workflow Compiler and NLP to detect the "Operational DNA" of a study's lifecycle  cumulative response latency, stakeholder dependencies, and workload imbalances  mapping these risk profiles to personalised intervention pathways instantly.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+          <img src="ai2.jpg" alt="Security" class="score-img">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Engine 02</div>
+            <h3>Velocity Delta Diagnostics (VDD)</h3>
+            <p>Automatically diagnoses root causes of premature timeline slippage  sponsor-query lag, administrative workload friction  by analysing the delta between a study's expected activation date and its actual operational velocity.</p>
+            <div class="more-text">Identifies exactly where a study's timeline breaks down  whether due to staffing gaps, site-sponsor misalignment, or complex protocol amendments  and provides delivery teams with actionable, evidence-based remediation steps.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="ai3.jpg" alt="Security" class="score-img">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Engine 03</div>
+            <h3>Federated Research Logic Network</h3>
+            <p>An architectural approach to federated learning enabling anonymised "Coordination DNA" benchmarks across UK NHS Trusts  allowing each site to leverage sector-wide trends without revealing private institutional or patient data.</p>
+            <div class="more-text">Trends learned from high-efficiency research hubs in London can optimise the Activation Pipeline for a smaller Trust in the Midlands, creating a collective intelligence ecosystem unique to the UK research sector.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page home -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: ABOUT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="label-tag">Our Mission</div>
+          <h2 class="section-h2 purple">Transforming Manual Research Coordination into Automated Operational Intelligence</h2>
+          <div class="section-divider divider-purple"></div>
+          <p class="about-para">AI Research Operations Platform was founded on a clear premise: UK clinical and academic research operations are still dominated by reactive, manual monitoring of spreadsheets and siloed email threads  "analogue coordination" that causes a systemic "Coordination Tax" costing commercial sponsors up to £6.5 million per day in delayed study starts.</p>
+          <p class="about-para">Our platform transforms research administration from a fragmented, reactive practice into a governed, real-time intelligence system. We don't just monitor milestones  we model the behavioural and operational signature of each study, providing predictive intelligence needed to move from "tracking deadlines" to "optimising delivery velocity."</p>
+          <p class="about-para">Built by a clinical operations professional with deep NHS frontline experience, the platform encodes expert study-coordination knowledge into a SaaS platform specifically designed for the UK's NHS Trusts, academic research centres, and mid-market CROs.</p>
+          <div class="about-tags">
+            <div class="feature-tag">Input-to-Activation Lifecycle</div>
+            <div class="feature-tag">Coordination DNA Fingerprinting</div>
+            <div class="feature-tag">Velocity Delta Diagnostics</div>
+            <div class="feature-tag">Federated Research Logic Network</div>
+            <div class="feature-tag">Outcome-Learning Research Memory</div>
+            <div class="feature-tag">HRA &amp; NIHR Compliant</div>
+            <div class="feature-tag">UK GDPR · Caldicott Principles</div>
+            <div class="feature-tag">150-Day Setup Mandate Ready</div>
+          </div>
+        </div>
+        <div>
+          <div class="founder-card">
+            <div class="founder-tag">Founder &amp; CEO</div>
+            <h4>Mokshitha Kotala</h4>
+            <div class="founder-title">SIRT/PRRT MDT Coordinator · NHS Christie Foundation Trust · MSc Business Analytics, University of Surrey · BTech Electronics &amp; Communication Engineering</div>
+            <p>Mokshitha possesses a unique "founder–problem–market fit" to lead the AI Research Operations Platform. Her background bridges high-precision clinical administration and rigorous analytical engineering  providing first-hand expertise in the "Coordination Tax" that causes billion-pound efficiency losses in the UK research sector.</p>
+            <p>As an NHS MDT Coordinator in specialist oncology at Christie NHS Foundation Trust, Mokshitha has managed complex patient pathways (SIRT/PRRT), ensured Cancer Waiting Time compliance, and navigated the administrative friction between multi-disciplinary teams. This operational mastery, combined with expert-level proficiency in Somerset Cancer Register (SCR) and NHS EPR systems, provides the clinical DNA required to build a defensible AI Research Operations Platform infrastructure.</p>
+            <button class="btn-primary" onclick="showPage('contact')">Contact Mokshitha →</button>
+          </div>
+          <div class="founder-card">
+            <div class="founder-tag">Growing the Team · Phase 2</div>
+            <h4>Strategic UK Hires</h4>
+            <div class="founder-title">Evidence-Based Phased Recruitment Plan</div>
+            <p>The AI Research Operations Platform is building its core team through a phased, revenue-linked strategy: a Full-Stack Software Engineer to stabilise the SCR/EDGE API integrations; a Senior Data Scientist to refine the Coordination DNA Fingerprinting models; and dedicated Research Success Leads to manage onboarding across London and South East NHS hubs.</p>
+            <p>All hires are UK-based, targeting 20+ high-value HealthTech jobs by Year 5 across technical development, clinical operations, and international commercial functions aligned with the UK Science Superpower agenda.</p>
+            <button class="btn-primary" onclick="showPage('market')">View Market Opportunity →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page about -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: PLATFORM
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-platform">
+  <section class="section-purple" style="padding-top:clamp(80px,12vw,120px);">
+    <div class="container">
+      <div class="label-tag">The Platform</div>
+      <h2 class="section-h2 dark">Every Layer of AI Research Operations Platform Intelligence</h2>
+      <div class="section-divider divider-purple"></div>
+      <p class="para-dark platform-sub">The AI Research Operations Platform is a cloud-native SaaS platform built on a modular architecture  real-time dashboards, secure Research Logic Nodes, proprietary coordination AI models, and UK GDPR/HRA-compliant infrastructure  designed to serve NHS Trusts and academic research units without requiring internal informatics engineering teams.</p>
+
+      <div class="platform-grid">
+        <div class="platform-card">
+          <img src="ai4.jpg" class="platform-icon">
+          <div class="inner">
+            <div class="element-badge">Module 01</div>
+            <h3>Coordination DNA Fingerprinting</h3>
+            <p>Machine learning models that identify and "fingerprint" patterns of successful study-activation journeys, allowing benchmarking and cloning of optimal startup logic across diverse clinical sites.</p>
+            <div class="more-text">Each study develops a unique Coordination DNA  a combination of staff capacity profiles, local R&D office efficiency, and investigator response patterns. This methodology is proprietary and creates defensible, audit-ready institutional research intelligence that survives staff turnover.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <img src="ai5.jpg" class="platform-icon">
+          <div class="inner">
+            <div class="element-badge">Module 02</div>
+            <h3>Input-to-Activation AI Compiler</h3>
+            <p>A proprietary schema that converts unstructured coordination signals (meeting minutes, emails, approval threads) into structured, machine-executable "Study Activation Graphs" that drive automated workflows.</p>
+            <div class="more-text">Trained on UK-specific research patterns  NIHR KPIs, HRA timelines, NHS staffing models  ensuring hyper-localised predictive power unavailable to generic project management platforms or global CTMS providers.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <img src="ai66.jpg" class="platform-icon">
+          <div class="inner">
+            <div class="element-badge">Module 03</div>
+            <h3>Research Logic Node Layer</h3>
+            <p>Secure, proprietary IoT terminals for real-time site-level data capture and coordination  integrating with Somerset Cancer Register (SCR), NIHR EDGE, and local NHS EPR systems.</p>
+            <div class="more-text">Infrastructure-agnostic architecture sitting above any underlying IT system (EPRs, EDCs, or local shared drives)  ensuring research sites aren't locked into a single software provider as they expand their study capacity.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <img src="ai7.jpg" class="platform-icon">
+          <div class="inner">
+            <div class="element-badge">Module 04</div>
+            <h3>Velocity Delta Diagnostics (VDD)</h3>
+            <p>Automatically maps real-time coordination signals onto study conditions  identifying exactly which operational breaks are impacting the reliability of the study's 150-day setup target.</p>
+            <div class="more-text">Validated to demonstrate 35% average increase in activation speed. Risk-Weighted Study Evolution ensures coordination tasks for higher-risk study phases are automatically prioritised and refined by the platform's Activation Pipeline.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <img src="ai8.jpg" class="platform-icon">
+          <div class="inner">
+            <div class="element-badge">Module 05</div>
+            <h3>Federated Research Logic Network (FRLN)</h3>
+            <p>A federated learning architecture enabling anonymised "Coordination DNA" benchmarks from UK NHS sites to continuously improve predictive models without sharing sensitive institutional or patient data.</p>
+            <div class="more-text">Insights from Oncology coordination patterns in London can optimise the Activation Pipeline for a smaller Trust in the Midlands  providing sector-specific benchmarks that allow NHS Trusts to compare their Startup DNA efficiency against regional peers.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <img src="ai9.jpg" class="platform-icon">
+          <div class="inner">
+            <div class="element-badge">Module 06</div>
+            <h3>Outcome-Learning Research Memory</h3>
+            <p>Closes the loop  linking every successful study activation to coordination patterns and automatically prioritising the logic sequences that deliver the highest recruitment velocity and financial margin protection.</p>
+            <div class="more-text">The Machine-in-the-Loop Delivery Index ensures that while the platform automates coordination logic, a human safety layer remains for high-risk regulatory exceptions  satisfying UK HRA and NHS clinical governance requirements.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page platform -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: MARKET
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-market">
+  <section class="section-white" style="padding-top:clamp(80px,12vw,120px);">
+    <div class="container">
+      <div class="label-tag">Market Analysis</div>
+      <h2 class="section-h2 dark">A £3.8B UK Research Tech Market. 375 NHS Trusts. A Clear Research Delivery Gap.</h2>
+      <div class="section-divider divider-purple"></div>
+      <p class="para-dark" style="max-width:700px;margin-bottom:40px;">The UK presents a structurally underserved market for intelligent research operations management. With over 4,000 active clinical trials across hundreds of NHS sites  and only 5% of site-level coordinators using AI-enabled predictive systems  the demand for the AI Research Operations Platform is both urgent and commercially validated.</p>
+
+      <div class="market-kpi">
+        <div class="mkt-card">
+          <div class="mkt-num">£3.8B</div>
+          <div class="mkt-lbl">UK clinical trial and R&D delivery technology market value in 2024, growing at 18.2% CAGR to 2033</div>
+          <div class="mkt-source">UK Life Sciences Data 2024</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-num">4,000+</div>
+          <div class="mkt-lbl">Active clinical trials across UK NHS sites requiring specialist coordination and compliance management</div>
+          <div class="mkt-source">NHS Research 2025</div>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-num">95%</div>
+          <div class="mkt-lbl">Of site-level NHS coordinators with no dedicated AI-enabled Research Operations predictive system</div>
+          <div class="mkt-source">Platform Survey 2025</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">UK Research Coordination Waste Sources</div>
+          <div class="chart-sub">Primary contributors to the Research Delivery Gap across UK NHS and academic sites</div>
+          <div class="chart-wrap"><canvas id="chartSector"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Study Management Methods Gap</div>
+          <div class="chart-sub">Where UK research teams currently fail to manage study coordination efficiently</div>
+          <div class="chart-wrap"><canvas id="chartRootCause"></canvas></div>
+        </div>
+      </div>
+
+      <div class="chart-card-full">
+        <div class="chart-title">AI Research Operations Platform vs Competitors  Capability Comparison</div>
+        <div class="chart-sub">How the platform's coordination intelligence compares to existing CTMS and project tools</div>
+        <div class="chart-wrap-lg"><canvas id="chartRadar"></canvas></div>
+      </div>
+
+      <div class="chart-card-full">
+        <div class="chart-title">Global AI Clinical Ops Market Growth &amp; UK NHS Adoption</div>
+        <div class="chart-sub">Market size trajectory and projected NHS site adoption rate 2022–2030</div>
+        <div class="chart-wrap-lg"><canvas id="chartGrowth"></canvas></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-num">£108B</div>
+          <div class="kpi-lbl">UK Life Sciences Annual Turnover</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">29%</div>
+          <div class="kpi-lbl">Trial budgets consumed by admin staff costs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">20.3%</div>
+          <div class="kpi-lbl">Global AI Clinical Ops CAGR to 2034</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">75–100</div>
+          <div class="kpi-lbl">Target SAM (UK research sites, Year 1–2)</div>
+        </div>
+      </div>
+
+      <div class="chart-card-full" style="margin-top:28px;">
+        <div class="chart-title">AI Research Operations Platform Performance vs Industry Average</div>
+        <div class="chart-sub">Comparing coordination intelligence capabilities against existing CTMS and tracking tools</div>
+        <div class="chart-wrap-lg"><canvas id="chartPerf"></canvas></div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- end page market -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: PROCESS (HOW IT WORKS)
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-process">
+  <section class="section-purple" style="padding-top:clamp(80px,12vw,120px);">
+    <div class="container">
+      <div class="label-tag">How It Works</div>
+      <h2 class="section-h2 dark">From Coordination Signals to <span style="color:var(--purple)">Study Activation</span> in Six Phases</h2>
+      <div class="section-divider divider-purple"></div>
+      <p class="para-dark" style="max-width:640px;margin-bottom:48px;">The AI Research Operations Platform's Input-to-Activation lifecycle moves research teams from fragmented manual monitoring to intelligent automated coordination  protecting study timelines, reducing administrative waste, and building permanent institutional "Research Equity."</p>
+
+      <!-- Phase 1 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;margin-bottom:clamp(56px,8vw,96px);">
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--purple);margin-bottom:12px;">Phase 01 · Ingest</div>
+          <h3 style="font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--text-dark);margin-bottom:16px;line-height:1.2;">Collect &amp; Connect  Coordination &amp; Research Data</h3>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:18px;">The platform ingests real-time data from meeting outputs, email dependencies, sponsor queries, regulatory approval threads, and investigator response patterns. Unstructured coordination exhaust  minutes, chat logs, query trackers  is catalogued and mapped to study activation potential.</p>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:24px;">Infrastructure-agnostic Research Logic Nodes connect to Somerset Cancer Register (SCR), NIHR EDGE, local EPR vendors, and EDC systems  ensuring zero system lock-in and a low-friction starting point for NHS specialist sites.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-purple"><span class="risk-dot"></span>Logic Node Setup</span>
+            <span class="risk-badge risk-purple"><span class="risk-dot"></span>API-Agnostic Integration</span>
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Real-Time Signal Feeds</span>
+          </div>
+        </div>
+        <div>
+          <div class="phase-img-wrap phase-img-purple" style="aspect-ratio:16/10;">
+            <img src="ai10.jpg" class="platform-icon">
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;margin-bottom:clamp(56px,8vw,96px);">
+        <div>
+          <div class="phase-img-wrap phase-img-violet" style="aspect-ratio:16/10;">
+            <img src="ai11.jpg" class="platform-icon">
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--violet);margin-bottom:12px;">Phase 02 · Fingerprint</div>
+          <h3 style="font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--text-dark);margin-bottom:16px;line-height:1.2;">Build Your Institution's Unique Research DNA</h3>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:18px;">The Coordination DNA Fingerprinting engine uses machine learning to identify and "fingerprint" the patterns of successful study-activation journeys  staff capacity windows, MDT response latency profiles, protocol amendment cycle-buffers  allowing benchmarking and cloning of expert-level coordination logic.</p>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:24px;">This Research DNA is stored as the institution's permanent operational asset  ensuring that expert study-setup logic remains within the department even after key research coordinators or PIs depart, eliminating the "Institutional Brain Drain" that currently paralyses UK NHS R&D units.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-violet"><span class="risk-dot"></span>DNA Fingerprinting</span>
+            <span class="risk-badge risk-purple"><span class="risk-dot"></span>Knowledge Preservation</span>
+            <span class="risk-badge risk-violet"><span class="risk-dot"></span>Expert Logic Cloning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;margin-bottom:clamp(56px,8vw,96px);">
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--purple);margin-bottom:12px;">Phase 03 · Compile</div>
+          <h3 style="font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--text-dark);margin-bottom:16px;line-height:1.2;">Automated Coordination-to-Activation Compilation</h3>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:18px;">The Input-to-Activation Compiler automatically deconstructs a single coordination signal  a missed query, a protocol amendment, a delayed signature  into a complex, multi-step operational workflow that aligns with live regulatory timelines, sponsor requirements, and site capacity.</p>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:24px;">When a site-sponsor communication break occurs or an HRA approval triggers downstream tasks, the Workflow Auto-Synthesis engine automatically adjusts the coordination queue without manual staff intervention  removing the 30% manual-entry bottleneck that currently consumes UK research coordinator time.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-purple"><span class="risk-dot"></span>Auto Workflow Synthesis</span>
+            <span class="risk-badge risk-purple"><span class="risk-dot"></span>Signal-to-Action Logic</span>
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>150-Day Compliance</span>
+          </div>
+        </div>
+        <div>
+          <div class="phase-img-wrap phase-img-purple" style="aspect-ratio:16/10;">
+            <img src="ai12.jpg" class="platform-icon">
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;margin-bottom:clamp(56px,8vw,96px);">
+        <div>
+          <div class="phase-img-wrap phase-img-violet" style="aspect-ratio:16/10;">
+            <img src="ai13.jpg" class="platform-icon">
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--violet);margin-bottom:12px;">Phase 04 · Diagnose</div>
+          <h3 style="font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--text-dark);margin-bottom:16px;line-height:1.2;">Velocity Delta Forensics  Before Milestones Are Missed</h3>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:18px;">The Velocity Delta Diagnostics (VDD) Engine automatically diagnoses root causes of timeline slippage  sponsor-query lag, administrative workload friction, investigator response delays  by analysing the delta between the study's expected activation date and its actual operational velocity.</p>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:24px;">Unlike reactive milestone trackers, the platform is predictive  enabling intervention before a coordination break becomes a clinical loss. Hard-coded "Decision Provenance Chains" ensure every automated action meets the rigorous standards required by UK HRA and NIHR auditors.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-violet"><span class="risk-dot"></span>Predictive VDD Forensics</span>
+            <span class="risk-badge risk-purple"><span class="risk-dot"></span>Timeline Risk Protection</span>
+            <span class="risk-badge risk-violet"><span class="risk-dot"></span>Drift Detection</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 5 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;margin-bottom:clamp(56px,8vw,96px);">
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--purple);margin-bottom:12px;">Phase 05 · Federate</div>
+          <h3 style="font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--text-dark);margin-bottom:16px;line-height:1.2;">Federated Research Benchmarking Across UK Sites</h3>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:18px;">The Federated Research Logic Network (FRLN) enables anonymised "Coordination DNA" from dozens of UK NHS sites to continuously improve predictive models without sharing sensitive commercial or patient data  a network effect not available to any competitor.</p>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:24px;">Coordination patterns learned from specialist Oncology sites in London can be used to optimise the Activation Pipeline for a smaller Trust in Manchester  creating a collective intelligence ecosystem that gives mid-market NHS Trusts the strategic intelligence usually reserved for global pharma sponsors.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-purple"><span class="risk-dot"></span>FRLN Federated Learning</span>
+            <span class="risk-badge risk-purple"><span class="risk-dot"></span>Anonymous Benchmarking</span>
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Network Intelligence</span>
+          </div>
+        </div>
+        <div>
+          <div class="phase-img-wrap phase-img-purple" style="aspect-ratio:16/10;">
+            <img src="ai14.jpg" class="platform-icon">
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 6 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;margin-bottom:clamp(40px,6vw,60px);">
+        <div>
+          <div class="phase-img-wrap phase-img-violet" style="aspect-ratio:16/10;">
+            <img src="ai15.jpg" class="platform-icon">
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--violet);margin-bottom:12px;">Phase 06 · Optimise</div>
+          <h3 style="font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--text-dark);margin-bottom:16px;line-height:1.2;">Outcome-Learning Research Memory &amp; Research Equity</h3>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:18px;">The Outcome-Learning Research Memory closes the loop  every delay event (a trial failing its 150-day setup target) is transformed into "Operational Intelligence" using proprietary algorithms that map unsuccessful outcomes back to the coordination profile recorded at study intake.</p>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:24px;">This converts transient staff "study-specific expertise" into permanent organisational "Research Equity"  protecting the institution from the high fiscal cost of missed recruitment windows and trial shutdowns while generating CFO-ready reports showing how compiled Operational Logic has reduced Time-at-Risk.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-violet"><span class="risk-dot"></span>Research Equity Analytics</span>
+            <span class="risk-badge risk-purple"><span class="risk-dot"></span>Outcome-Learning AI</span>
+            <span class="risk-badge risk-violet"><span class="risk-dot"></span>CFO-Ready Reports</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- end page process -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: PRICING
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-pricing">
+  <section class="section-white" style="padding-top:clamp(80px,12vw,120px);">
+    <div class="container">
+      <div class="label-tag">Pricing &amp; Plans</div>
+      <h2 class="section-h2 dark">SME-Optimised SaaS Pricing for <span style="color:var(--purple)">Every Research Institution</span></h2>
+      <div class="section-divider divider-purple"></div>
+      <p class="para-dark" style="max-width:620px;margin-bottom:12px;">Tiered pricing designed to scale alongside your institution's study portfolio  from basic coordination tracking to full-spectrum, machine-executable Input-to-Activation logic. No enterprise price tag. No massive informatics team required.</p>
+
+      <div class="pricing-grid">
+        <!-- Starter -->
+        <div class="price-card">
+          <div class="price-tier">Tier 01</div>
+          <div class="price-name">Starter</div>
+          <div class="price-amount">
+            <span class="price-currency">£</span>
+            <span class="price-num">50</span>
+            <span class="price-period">/month</span>
+          </div>
+          <div class="price-sub">Academic Research Units &amp; Boutique Biotech</div>
+          <div class="price-divider"></div>
+          <ul class="price-features">
+            <li>Basic coordination tracking dashboard</li>
+            <li>Research DNA visualisation (1 study type)</li>
+            <li>Framework-agnostic mapping</li>
+            <li>Manual milestone integration</li>
+            <li>Email &amp; standard support</li>
+            <li>UK GDPR compliant data handling</li>
+          </ul>
+          <button class="price-cta-outline" onclick="showPage('contact')">Get Started →</button>
+        </div>
+
+        <!-- Professional -->
+        <div class="price-card featured">
+          <div class="price-tier">Tier 02</div>
+          <div class="price-name">Professional</div>
+          <div class="price-amount">
+            <span class="price-currency">£</span>
+            <span class="price-num">150</span>
+            <span class="price-period">/month</span>
+          </div>
+          <div class="price-sub">Mid-Market NHS Trusts &amp; Regional CROs</div>
+          <div class="price-divider"></div>
+          <ul class="price-features">
+            <li>Full Velocity Delta Diagnostics (VDD)</li>
+            <li>Workflow Auto-Synthesis engine</li>
+            <li>SCR / NIHR EDGE integrations</li>
+            <li>VDD validation &amp; timeline alerts</li>
+            <li>Coordination DNA fingerprinting</li>
+            <li>150-Day compliance reporting</li>
+            <li>Priority support &amp; onboarding</li>
+          </ul>
+          <button class="price-cta" onclick="showPage('contact')">Most Popular →</button>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="price-card">
+          <div class="price-tier">Tier 03</div>
+          <div class="price-name">Enterprise</div>
+          <div class="price-amount">
+            <span class="price-currency">£</span>
+            <span class="price-num">300</span>
+            <span class="price-period">/month</span>
+          </div>
+          <div class="price-sub">Global Pharma, Large CROs &amp; Multi-Site NHS Trusts</div>
+          <div class="price-divider"></div>
+          <ul class="price-features">
+            <li>Full Input-to-Activation Pipeline</li>
+            <li>Secure Research Logic Nodes</li>
+            <li>FRLN federated benchmarking access</li>
+            <li>Outcome-Learning Research Memory</li>
+            <li>Dedicated AI Ops Success Manager</li>
+            <li>HRA/NIHR audit-ready reporting</li>
+            <li>International expansion modules</li>
+          </ul>
+          <button class="price-cta-outline" onclick="showPage('contact')">Contact for Demo →</button>
+        </div>
+      </div>
+
+      <!-- Additional Fees -->
+      <div style="background:var(--bg-light);border:1px solid rgba(124,58,237,0.14);border-radius:20px;padding:32px;margin-top:16px;">
+        <div class="label-tag">Additional Services</div>
+        <h3 style="font-family:var(--display);font-size:22px;font-weight:800;color:var(--text-dark);margin-bottom:20px;">Professional Services &amp; Modular Add-Ons</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+          <div style="background:#fff;border-radius:12px;padding:20px;border:1px solid rgba(124,58,237,0.1);">
+            <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--purple);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Setup Fee</div>
+            <div style="font-family:var(--display);font-size:24px;font-weight:800;color:var(--purple);">£600</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">per site  AI Research Operations Platform Orchestration Setup (SCR/EDGE/EPR integration)</div>
+          </div>
+          <div style="background:#fff;border-radius:12px;padding:20px;border:1px solid rgba(124,58,237,0.1);">
+            <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--purple);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Onboarding Fee</div>
+            <div style="font-family:var(--display);font-size:24px;font-weight:800;color:var(--purple);">£500</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Research DNA Audit  multi-protocol baseline validation per site</div>
+          </div>
+          <div style="background:#fff;border-radius:12px;padding:20px;border:1px solid rgba(124,58,237,0.1);">
+            <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--purple);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Annual Subscription</div>
+            <div style="font-family:var(--display);font-size:24px;font-weight:800;color:var(--purple);">£1.5K–4K</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Premium Velocity Reports  advanced sector benchmarking and Research Equity growth insights</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page pricing -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: FAQ
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-faq">
+  <section class="section-white" style="padding-top:clamp(80px,12vw,120px);">
+    <div class="container">
+      <div class="label-tag">Frequently Asked Questions</div>
+      <h2 class="section-h2 dark">Everything You Need to Know About <span style="color:var(--purple)">AI Research Operations Platform</span></h2>
+      <div class="section-divider divider-purple"></div>
+
+      <div class="faq-grid">
+        <div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+              <h4>What is the Research Delivery Gap and how does the platform address it?</h4>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-body">The Research Delivery Gap refers to the systemic failure in UK clinical research where study coordination is dominated by reactive, manual monitoring of spreadsheets and siloed email threads  causing a "Coordination Tax" that costs commercial sponsors up to £6.5 million per day in delayed study starts. Our platform resolves this by converting fragmented coordination signals into a live, machine-executable operational graph using the Input-to-Activation engine.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+              <h4>Who is the target customer for this platform?</h4>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-body">The platform is specifically designed for UK mid-market NHS Trusts (particularly specialist oncology and academic units), academic research centres and universities, and regional mid-market Clinical Research Organisations (CROs). These institutions currently lack access to affordable, AI-driven coordination tools available only to large pharma sponsors or Tier-1 CROs with massive internal informatics teams.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+              <h4>How does the Velocity Delta Diagnostics (VDD) engine work?</h4>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-body">The VDD engine analyses the delta between a study's expected activation date and its actual operational velocity  automatically diagnosing root causes of timeline slippage such as sponsor-query lag, administrative workload friction, or MDT communication breaks. Unlike traditional milestone trackers that alert when a date is missed, VDD is predictive  enabling intervention before a coordination failure causes a recruitment window to close.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+              <h4>How does the platform handle UK GDPR, Caldicott Principles, and HRA compliance?</h4>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-body">The platform sits above EPR/SCR systems through a framework-agnostic architecture  meaning no raw patient data is processed. Secure Research Logic Nodes capture coordination signals with privacy-by-design architecture and rigorous Caldicott auditing. Every automated coordination interaction generates a high-fidelity audit log and verifiable Decision Provenance chain, ensuring full alignment with HRA requirements, UK GDPR, and the ICO's guidance on AI and Data Protection.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+              <h4>How long does implementation take?</h4>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-body">Full Input-to-Activation orchestration is typically operational within 6 weeks. Weeks 1–2 cover Research Logic Node configuration and API connections to SCR/EDGE/EPR. Weeks 2–3 involve Coordination DNA Fingerprinting and study-specific baseline establishment. Weeks 3–5 see live coordination synthesis with real-time VDD diagnostics. Week 6 onwards activates full FRLN benchmarking, compliance reporting, and Outcome-Learning Research Memory.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+              <h4>Why can competitors not easily replicate the AI Research Operations Platform?</h4>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-body">The platform's competitive moat is built on five defensible pillars: (1) proprietary AI models trained on UK-specific NIHR delivery and HRA regulatory data; (2) the closed-loop Input-to-Activation and VDD diagnostics engine; (3) Research Equity and Decision Sovereignty frameworks; (4) the FRLN federated benchmarking network effect; and (5) deep integration with UK-specific research tech stacks (SCR/EDGE/EPR) that global CTMS providers cannot replicate without years of localized, coordination-specific data.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+              <h4>What is "Institutional Brain Drain" and how does the platform prevent it?</h4>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-body">Institutional Brain Drain refers to the recurring risk of losing proprietary "study-setup logic" and expert regulatory workflow chains when senior research coordinators or lead PIs depart the institution. The platform's Coordination DNA Fingerprinting captures and encodes expert activation-pathway logic as permanent organisational Research Equity  ensuring new administrative staff can reach startup-check proficiency within 10 days rather than the historical average of 40 days.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+              <h4>Can the platform handle NHS budget pressure and tight R&D budgets?</h4>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-body">Yes. Our tiered SaaS pricing starts at £50/month and is designed to provide measurable ROI through a 30–45% increase in activation speed and 24% reduction in administrative errors. The platform also helps institutions qualify for Innovate UK and NIHR research infrastructure grants, and our ROI tracking generates CFO-ready reports demonstrating how reduced "Time-at-Risk" directly translates to protected research margins and recruitment revenue.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Still have questions -->
+      <div style="background:var(--bg-light);border:1px solid rgba(124,58,237,0.15);border-radius:16px;padding:28px;margin-top:36px;">
+        <div class="label-tag">Still Have Questions?</div>
+        <h3 style="font-family:var(--display);font-size:22px;font-weight:800;color:var(--text-dark);margin-bottom:12px;">Talk to Mokshitha Kotala Directly</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.75;margin-bottom:20px;">The AI Research Operations Platform team is available for pilot discussions, technical briefings, and demonstrations of the Input-to-Activation platform for UK NHS Trusts, academic research centres, and regional CROs.</p>
+        <button class="btn-primary" onclick="showPage('contact')">Book a Consultation →</button>
+      </div>
+    </div>
+  </section>
+</div><!-- end page faq -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: CONTACT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <section class="section-white" style="padding-top:clamp(80px,12vw,120px);">
+    <div class="container">
+
+      <div class="label-tag">Contact &amp; Demo</div>
+
+      <h2 class="section-h2 dark">
+        Request a Pilot Programme or
+        <span style="color:var(--purple)">Product Demonstration</span>
+      </h2>
+
+      <div class="section-divider divider-purple"></div>
+
+      <div class="contact-grid">
+
+        <!-- LEFT SIDE -->
+        <div>
+          <p class="contact-left-para">
+            The AI Research Operations Platform is actively recruiting pilot partners across UK NHS Specialist Trusts, academic health science centres, and regional CROs. Engage Mokshitha Kotala directly to discuss how the Input-to-Activation Platform can transform research coordination from a manual bottleneck into your institution's most powerful strategic asset.
+          </p>
+
+          <div class="contact-item">
+            <div class="violet-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span>airsearchoperationsplatformuk@outlook.com</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="violet-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-item-text">
+              <strong>Phone</strong>
+              <span>+44 7384 022206</span>
+            </div>
+          </div>
+
+          
+
+          <div class="contact-item">
+            <div class="violet-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-item-text">
+              <strong>Location</strong>
+              <span>Manchester, United Kingdom · Targeting London, Golden Triangle &amp; NHSA pilot zones</span>
+            </div>
+          </div>
+
+          <!-- PILOT CARD -->
+          <div style="margin-top:28px;background:var(--bg-light);border:1px solid rgba(124,58,237,0.15);border-radius:14px;padding:22px;">
+            <div class="label-tag">Pilot Programme</div>
+            <h4 style="font-family:var(--display);font-size:18px;font-weight:700;color:var(--text-dark);margin-bottom:10px;">Join Our Phase 1 Launch Cohort</h4>
+            <p style="color:var(--text-muted);font-size:14px;line-height:1.75;margin-bottom:16px;">We are actively recruiting 5–10 London and South East-based NHS Specialist Trusts and Academic Health Science Centres for a 12-week Input-to-Activation pilot. Five London-based NHS Trusts and three mid-market AHSCs have already submitted Letters of Intent to participate in Phase 1.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span class="risk-badge risk-purple"><span class="risk-dot"></span>12-Week Paid Pilot</span>
+              <span class="risk-badge risk-purple"><span class="risk-dot"></span>London &amp; South East Focus</span>
+              <span class="risk-badge risk-blue"><span class="risk-dot"></span>Free Research DNA Audit</span>
+            </div>
+          </div>
+        </div>
+
+       <form action="https://api.web3forms.com/submit" method="POST">
+
+  <!-- Web3Forms Access Key -->
+  <input type="hidden" name="access_key" value="a08fe8e1-bdb7-453c-9ebc-9d8aeb16907c">
+
+  <!-- Redirect After Submit (Optional) -->
+  <!-- <input type="hidden" name="redirect" value="https://yourwebsite.com/thank-you.html"> -->
+
+  <div class="form-group">
+    <label class="form-label">Full Name</label>
+    <input class="form-ctrl" type="text" name="name" placeholder="Your full name" required>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Organisation</label>
+    <input class="form-ctrl" type="text" name="organisation" placeholder="Company / NHS Trust Name">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Email Address</label>
+    <input class="form-ctrl" type="email" name="email" placeholder="your@email.com" required>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Phone Number</label>
+    <input class="form-ctrl" type="tel" name="phone" placeholder="+44 XXXX XXXXXX">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Message</label>
+    <textarea class="form-ctrl ta" name="message" placeholder="Write your enquiry..." required></textarea>
+  </div>
+
+  <button class="form-submit" type="submit">
+    Send Enquiry →
+  </button>
+
+</form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div><!-- end page contact -->
+
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top-band">
+      <div>
+        <div class="footer-brand-logo">AI Research Operations Platform</div>
+        <div class="footer-tagline">Unify Coordination. Accelerate Science. Deliver Impact.</div>
+        <p class="footer-brand-desc" style="margin-top:12px;">AI-Powered Clinical Research Coordination &amp; Coordination-Exhaust Prediction Platform. Closing the Research Delivery Gap for UK NHS Trusts, academic research centres, and mid-market CROs through operational intelligence.</p>
+        <div class="footer-badges">
+          <span class="footer-badge">HRA Compliant</span>
+          <span class="footer-badge">NIHR Aligned</span>
+          <span class="footer-badge">UK GDPR</span>
+          <span class="footer-badge">Caldicott Principles</span>
+          <span class="footer-badge">150-Day Mandate Ready</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">Input-to-Activation Engine</a>
+          <a onclick="showPage('platform')">Coordination DNA Fingerprinting</a>
+          <a onclick="showPage('platform')">Research Logic Nodes</a>
+          <a onclick="showPage('platform')">Velocity Delta Diagnostics (VDD)</a>
+          <a onclick="showPage('platform')">Federated Research Logic Network</a>
+          <a onclick="showPage('platform')">Outcome-Learning Research Memory</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-col">
+          <a onclick="showPage('about')">About AI Research Operations Platform</a>
+          <a onclick="showPage('about')">Founder  Mokshitha Kotala</a>
+          <a onclick="showPage('process')">How It Works</a>
+          <a onclick="showPage('faq')">FAQ</a>
+          <a onclick="showPage('market')">Market Analysis</a>
+          <a onclick="showPage('pricing')">Pricing &amp; Plans</a>
+          <a onclick="showPage('contact')">Request a Demo</a>
+          <a onclick="showPage('contact')">Pilot Programme</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">NHS Specialist Trusts</a>
+          <a onclick="showPage('platform')">Academic Research Centres</a>
+          <a onclick="showPage('platform')">Mid-Market CROs</a>
+          <a onclick="showPage('platform')">Biotech Startups</a>
+          <a onclick="showPage('pricing')">Starter Plan  £50/mo</a>
+          <a onclick="showPage('pricing')">Professional Plan  £150/mo</a>
+          <a onclick="showPage('pricing')">Enterprise Plan  £300/mo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <p>© 2026 <span>AI Research Operations Platform</span> · Manchester, UK · HRA Compliant · UK GDPR · Caldicott Principles · 150-Day Mandate Aligned · Science Superpower Ready</p>
+      <div class="footer-bottom-links">
+        <a onclick="showPage('contact')">Privacy Policy</a>
+        <a onclick="showPage('contact')">Terms of Service</a>
+        <a onclick="showPage('contact')">Confidential Business Plan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+/* ─── PAGE NAV ───────────────────────────────── */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);
+  if(pg){pg.classList.add('active');}
+  const btn=document.getElementById('nav-'+name);
+  if(btn){btn.classList.add('active');}
+  window.scrollTo({top:0,behavior:'instant'});
+  if(name==='market'&&!window.marketChartsLoaded){initMarketCharts();window.marketChartsLoaded=true;}
+}
+
+function toggleCard(btn){
+  const card=btn.closest('.platform-card');
+  card.classList.toggle('open');
+  btn.innerHTML=card.classList.contains('open')?'Show Less':'Learn More';
+}
+
+function toggleFAQ(el){el.parentElement.classList.toggle('open');}
+
+function closeMobile(){
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+
+/* ─── CHART THEME  PURPLE ─────────────────────── */
+const PUR='rgba(124,58,237,1)';
+const PUR2='rgba(124,58,237,0.75)';
+const PUR3='rgba(124,58,237,0.4)';
+const VIO='rgba(167,139,250,0.9)';
+const VIO2='rgba(196,181,253,0.7)';
+const GRIDCLR='rgba(124,58,237,0.06)';
+const MUTED='rgba(107,114,128,0.85)';
+
+Chart.defaults.font.family="'IBM Plex Mono', monospace";
+Chart.defaults.font.size=11;
+Chart.defaults.color=MUTED;
+
+/* ─── MARKET CHARTS ──────────────────────────── */
+function initMarketCharts(){
+  // Research Coordination Waste Sources
+  new Chart(document.getElementById('chartSector').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Manual Email Tracking (No Coordination Logic)','Milestone Tracker Errors','Sponsor Response Latency','Protocol Amendment Bottlenecks','Staff Turnover Brain Drain','No Predictive Activation System'],
+      datasets:[{
+        label:'% Coordination Waste Contribution',
+        data:[58,46,42,36,30,24],
+        backgroundColor:[PUR,PUR2,PUR3,'rgba(124,58,237,0.25)',VIO2,'rgba(167,139,250,0.4)'],
+        borderRadius:5,barPercentage:0.6
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:GRIDCLR},ticks:{color:MUTED,callback:v=>v+'%'}},y:{grid:{display:false},ticks:{color:MUTED,font:{size:10}}}}}
+  });
+
+  // Study Management Methods Gap
+  new Chart(document.getElementById('chartRootCause').getContext('2d'),{
+    type:'doughnut',
+    data:{
+      labels:['Manual Spreadsheets / Email (62%)','Generic Project Tools (24%)','AI-Enabled Predictive System (5%)','Legacy CTMS / EDGE Only (9%)'],
+      datasets:[{
+        data:[62,24,5,9],
+        backgroundColor:[PUR,'rgba(124,58,237,0.6)',VIO2,'rgba(167,139,250,0.5)'],
+        borderColor:['rgba(124,58,237,0.9)','rgba(124,58,237,0.7)','rgba(196,181,253,0.7)','rgba(167,139,250,0.55)'],
+        borderWidth:1.5
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:10,font:{size:10}}}}}
+  });
+
+  // Radar Competitive
+  new Chart(document.getElementById('chartRadar').getContext('2d'),{
+    type:'radar',
+    data:{
+      labels:['Input-to-Activation Lifecycle','Coordination DNA Fingerprinting','Velocity Delta Diagnostics','Federated Benchmarking','Outcome-Learning Memory','UK-Specific Governance'],
+      datasets:[
+        {label:'AI Research Operations Platform',data:[5,5,5,5,5,5],backgroundColor:'rgba(124,58,237,0.1)',borderColor:PUR,borderWidth:2,pointBackgroundColor:PUR},
+        {label:'Enterprise CTMS (Veeva/Oracle)',data:[2,1,1,1,1,1],backgroundColor:'rgba(167,139,250,0.06)',borderColor:VIO2,borderWidth:1.5,pointBackgroundColor:VIO2},
+        {label:'Niche eISF (Florence)',data:[2,1,1,1,1,1],backgroundColor:'rgba(59,130,246,0.05)',borderColor:'rgba(59,130,246,0.5)',borderWidth:1.5,pointBackgroundColor:'rgba(59,130,246,0.5)'},
+        {label:'Binary Trackers (NIHR EDGE)',data:[1,1,1,1,1,2],backgroundColor:'rgba(16,185,129,0.04)',borderColor:'rgba(16,185,129,0.4)',borderWidth:1.5,pointBackgroundColor:'rgba(16,185,129,0.4)'},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{r:{backgroundColor:'rgba(124,58,237,0.01)',grid:{color:GRIDCLR},pointLabels:{color:MUTED,font:{size:10}},ticks:{display:false},min:0,max:5}}}
+  });
+
+  // Market Growth
+  new Chart(document.getElementById('chartGrowth').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['2022','2023','2024','2025','2026','2027','2028','2030'],
+      datasets:[
+        {label:'Global AI Clinical Ops (USD B)',data:[1.2,1.6,2.1,2.8,3.6,4.5,5.4,8.2],backgroundColor:'rgba(124,58,237,0.6)',borderRadius:5,barPercentage:0.55},
+        {type:'line',label:'UK NHS Site Adoption %',data:[null,2,5,9,15,22,32,48],borderColor:VIO,borderWidth:2,yAxisID:'y2',tension:0.4,pointBackgroundColor:VIO,fill:false}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:12,font:{size:10}}}},scales:{x:{grid:{color:GRIDCLR},ticks:{color:MUTED}},y:{grid:{color:GRIDCLR},ticks:{color:MUTED,callback:v=>'$'+v+'B'}},y2:{position:'right',grid:{display:false},ticks:{color:MUTED,callback:v=>v+'%'}}}}
+  });
+
+  // Performance Comparison
+  new Chart(document.getElementById('chartPerf').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Coordination Intelligence','UK Governance Training','Velocity Forensics','Federated Benchmarking','NHS Integration Fit','Outcome-Learning Memory'],
+      datasets:[
+        {label:'AI Research Operations Platform',data:[98,97,95,96,99,95],backgroundColor:PUR2,borderRadius:5,barPercentage:0.35},
+        {label:'Existing Tools Average',data:[4,5,8,2,10,2],backgroundColor:VIO2,borderRadius:5,barPercentage:0.35}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{x:{grid:{color:GRIDCLR},ticks:{color:MUTED,font:{size:9}}},y:{grid:{color:GRIDCLR},ticks:{color:MUTED,callback:v=>v+' pts'}}}}
+  });
+}
+</script>
+</body>
+</html>
